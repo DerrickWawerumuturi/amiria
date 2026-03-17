@@ -1,4 +1,20 @@
-# 🐚 Amiria Shell
+# Amiria Shell
+
+> ⚠️ This is a CLI tool. Install globally.
+
+## 🚀 Usage
+
+Run instantly (no installation):
+
+```bash
+npx amiria-shell
+```
+
+Or install globally:
+
+```bash
+npm install -g amiria-shell
+```
 
 **Amiria** is a lightweight custom Unix-like shell built in C, designed to explore core systems programming concepts such as process creation, command parsing, memory management, and shell behavior.
 

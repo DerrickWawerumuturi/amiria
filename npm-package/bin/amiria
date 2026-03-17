@@ -8,4 +8,11 @@ while [ -h "$SOURCE" ]; do
 done
 DIR="$(cd -P "$(dirname "$SOURCE")" && pwd)"
 
-"$DIR/../binary/amiria"
+EXEC="$DIR/../binary/amiria"
+
+if [ ! -f "$EXEC" ]; then
+  echo "Error: Amiria binary not found."
+  exit 1
+fi
+
+exec "$EXEC"

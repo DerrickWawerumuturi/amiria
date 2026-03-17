@@ -1,18 +1,22 @@
 {
   "name": "amiria-shell",
-  "version": "1.0.0",
-  "description": "Amiria - a custom Unix-like shell written in C",
+  "version": "1.0.7",
+  "description": "A custom Unix-like shell written in C",
   "bin": {
     "amiria": "./bin/amiria"
   },
-  "os": [
-    "darwin",
-    "linux"
+  "preferGlobal": true,
+  "keywords": [
+    "shell",
+    "cli",
+    "terminal",
+    "unix",
+    "linux",
+    "c",
+    "custom-shell",
+    "command-line",
+    "developer-tools"
   ],
-  "cpu": [
-    "x64",
-    "arm64"
-  ],
-  "author": "Derrick Muturi",
+  "author": "Derrick",
   "license": "MIT"
 }
