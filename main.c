@@ -5,7 +5,6 @@ int main() {
     char prompt[BUFFER_SIZE];
     struct osInfo user;
     struct command_structure *command = malloc(sizeof(struct command_structure));
-    command->args = malloc(sizeof(char *) * MAX_ARGS);
     command->name = NULL;
 
 
@@ -22,6 +21,7 @@ int main() {
 
         // execute command
         handle_execution(command);
+
     }
 
     return 0;

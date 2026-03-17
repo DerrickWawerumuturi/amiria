@@ -1,13 +1,6 @@
 #include "shell.h"
 
-struct builtIn_functions major_functions[] = {
-    {"cd", buildIn_cd},
-    {"exit", buildIn_exit},
-    {"echo", buildIn_echo},
-    {"pwd", buildIn_pwd},
-    {"env", buildIn_env},
-    {NULL, NULL}
-};
+
 
 struct command_structure *tokenizer(struct command_structure *command, char *user_input) {
     char *token;
@@ -22,10 +15,10 @@ struct command_structure *tokenizer(struct command_structure *command, char *use
     token = strtok(user_input, " ");
 
     while (token != NULL) {
-        command->args[i] = token;
+        command->args[i] = strdup(token);
 
         if (i == 0)
-            command->name = token;
+            command->name = strdup(token);
 
         token = strtok(NULL, " ");
         i++;
@@ -247,4 +240,24 @@ void sigint_handler(int sig)
     write(STDOUT_FILENO, "\n", 1);
     rl_cleanup_after_signal();
     _exit(0);
+}
+
+void free_command(struct command_structure *command) {
+    if (!command) return;
+
+    // free args
+    for (int i = 0; i < MAX_ARGS; i++) {
+        if (command->args[i]) {
+            free(command->args[i]);
+            command->args[i] = NULL;
+        }
+    }
+
+    // free name
+    if (command->name) {
+        free(command->name);
+        command->name = NULL;
+    }
+
+    free(command);
 }

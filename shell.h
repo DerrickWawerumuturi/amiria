@@ -34,7 +34,7 @@ struct osInfo {
 
 struct command_structure {
     char *name;
-    char **args;
+    char *args[MAX_ARGS];
 };
 
 struct builtIn_functions {
@@ -47,7 +47,10 @@ struct command_splitter {
     char **right;
 };
 
-
+struct custom_commands {
+    char *custom_name;
+    char *defined_name;
+};
 
 // FUNCTIONS
 
@@ -62,6 +65,13 @@ void sigint_handler(int sig);
 int is_background(char **args);
 int execute_builtIn(struct command_structure *command);
 struct command_splitter *index_splitter(struct command_structure *command, int index);
+void free_command(struct command_structure *command);
+
+// custom functions
+void check_custom_input(struct command_structure *command);
+extern  struct custom_commands list_of_commands[];
+extern  struct builtIn_functions major_functions[];
+int builtin_docs(char **args);
 
 // main functions
 void build_initial_prompt(struct osInfo *userInfo, char *prompt);

@@ -39,7 +39,7 @@ void build_initial_prompt(struct osInfo *userInfo, char *prompt) {
     char *home_dir_name = strrchr(userInfo->home_dir, '/') + 1;
     char *current_username = userInfo->username;
 
-    snprintf(prompt, BUFFER_SIZE, "%s:%s %s ⍚ ",
+    snprintf(prompt, BUFFER_SIZE, "[%s]: %s (%s) ⍚ ",
             home_dir_name,
             current_dir_name,
             current_username);
@@ -108,6 +108,8 @@ void executioner(struct command_structure *command) {
         return;
     }
 
+    check_custom_input(command);
+
     if (execute_builtIn(command)) {
         return;
     }
@@ -129,4 +131,5 @@ void executioner(struct command_structure *command) {
         printf("[background pid %d]\n", pid);
     }
 }
+
 

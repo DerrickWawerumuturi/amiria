@@ -161,3 +161,11 @@ void split_pipe_commands(struct command_structure *command) {
 
 }
 
+void read_my_user_input(struct command_structure *command, char *prompt) {
+    char *user_input;
+
+    user_input = readline(prompt);
+
+
+}
+

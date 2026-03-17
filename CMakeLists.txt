@@ -7,4 +7,5 @@ add_executable(amiria
         main.c
         shell.h
         shell.c
+        custom_commands.c
 )
